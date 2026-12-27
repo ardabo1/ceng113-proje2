@@ -31,7 +31,10 @@ def create_robot(name, team, controller, x, y, weapons):
     return robot
 
 def calculate_distance(x1, y1, x2, y2):
-    return (((abs(x2-x1)**2)+abs(y2-y1)**2)**1/2)
+    x = x1-x2
+    y = y1-y2
+    distance = (x**2 + y**2)**(1/2)
+    return distance
 
 def  move_robot(robot, new_x, new_y, battlefield):
     pass
