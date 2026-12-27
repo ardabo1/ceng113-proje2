@@ -72,7 +72,7 @@ def is_eliminated(robot, battlefield):
     
     if robot["CurrentHealth"] <= 0:                                          # Is the robot intact
         return True
-    elif robot["CurrentX"] >= battlefield["Width"] or robot["CurrentX"] <=0: # Is the robot inside the battlefield
+    elif robot["CurrentX"] >= battlefield["Width"] or robot["CurrentX"] <0:  # Is the robot inside the battlefield
         return True
     elif robot["CurrentY"] >= battlefield["Height"] or robot["CurrentY"] < 0:
         return True
