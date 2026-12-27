@@ -27,7 +27,32 @@ def create_robot(name, team, controller, x, y, weapons):
         "Speed": 2,
         "CurrentX": x,
         "CurrentY": y,
-        "Weapons": [], #Bunu doldurak :
+        "Weapons": [
+            {
+                "Name": "Heavy_rotary_canon",
+                "Damage": 100,
+                "Range": 12,
+                "HitProbability": 0.85
+            },
+            {
+                "Name": "Plasma_Cannon",
+                "Damage": 250,
+                "Range": 17,
+                "HitProbability": 0.65
+            },
+            {
+                "Name": "Thermal_Projector",
+                "Damage": 300,
+                "Range": 6,
+                "HitProbability": 0.70
+            },
+            {
+                "Name": "Long_Range_Laser",
+                "Damage": 200,
+                "Range": 24,
+                "HitProbability": 0.55
+            }
+        ]
     }
     return robot
 
@@ -38,7 +63,22 @@ def calculate_distance(x1, y1, x2, y2):
     return distance
 
 def  move_robot(robot, new_x, new_y, battlefield):
-    pass
+    #bottlefield dan düşebilir bununla ilgili bir şart yok
+    #uzaklığın speed den düşük olup olmadığını kontrol edecek ve büyükse false vereceğiz
+
+    distance = calculate_distance(robot["CurrentX"], robot["CurrentY"], new_x, new_y)
+    if distance==0:
+        return False
+    elif distance <= robot["Speed"]:
+        #eğer o koordinatta canlı bir robotla doluysa da false döndüreceğiz
+        for other_robot in battlefield["Robots"]:
+            if other_robot != robot and other_robot["CurrentX"] == new_x and other_robot["CurrentY"] == new_y:
+                return False
+        robot["CurrentX"] = new_x
+        robot["CurrentY"] = new_y
+        return True
+    else:
+        return False
 def take_damage(robot, damage):
     
     M = 0.75 * robot["CurrentArmor"] / robot["MaxArmor"]                    # Calculate the mitigation rate
@@ -76,4 +116,7 @@ def check_game_status(battlefield, player_robot):
     pass
 def run_simulation():
     pass
+
+
+
 
