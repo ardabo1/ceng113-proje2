@@ -38,7 +38,22 @@ def calculate_distance(x1, y1, x2, y2):
     return distance
 
 def  move_robot(robot, new_x, new_y, battlefield):
-    pass
+    #bottlefield dan düşebilir bununla ilgili bir şart yok
+    #uzaklığın speed den düşük olup olmadığını kontrol edecek ve büyükse false vereceğiz
+
+    distance = calculate_distance(robot["CurrentX"], robot["CurrentY"], new_x, new_y)
+    if distance==0:
+        return False
+    elif distance <= robot["Speed"]:
+        #eğer o koordinatta canlı bir robotla doluysa da false döndüreceğiz
+        for other_robot in battlefield["Robots"]:
+            if other_robot != robot and other_robot["CurrentX"] == new_x and other_robot["CurrentY"] == new_y:
+                return False
+        robot["CurrentX"] = new_x
+        robot["CurrentY"] = new_y
+        return True
+    else:
+        return False
 def take_damage(robot, damage):
     
     M = 0.75 * robot["CurrentArmor"] / robot["MaxArmor"]                    # Calculate the mitigation rate
@@ -76,4 +91,7 @@ def check_game_status(battlefield, player_robot):
     pass
 def run_simulation():
     pass
+
+
+
 
