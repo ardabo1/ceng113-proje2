@@ -2,6 +2,7 @@
 # Arda Furkan Akat Kul 330201076
 # Egemen Ölmez 330201032
 # Muharrem Köse 330201042
+import random
 
 def create_battlefield(width, height): # Done!
     battlefield = {
