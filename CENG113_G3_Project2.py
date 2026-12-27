@@ -27,7 +27,7 @@ def create_robot(name, team, controller, x, y, weapons):
         "Speed": 2,
         "CurrentX": x,
         "CurrentY": y,
-        "Weapons": [], #Bunu doldurak :
+        "Weapons": [weapons],
     }
     return robot
 
