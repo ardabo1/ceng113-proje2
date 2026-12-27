@@ -41,15 +41,15 @@ def  move_robot(robot, new_x, new_y, battlefield):
     pass
 def take_damage(robot, damage):
     
-    M = 0.75 * robot["CurrentArmor"] / robot["MaxArmor"]        # Calculate the mitigation rate
-    absorbed_damage = min(robot["CurrentShield"] , damage)      # Calculate the absorbed damage
-    remaining_damage = damage - absorbed_damage                 # Calculate the remaining damage
-    armor_damage = 0.5 * remaining_damage                       # Calculate the armor damage
-    hull_damage = remaining_damage * (1 - M)                    # Calculate the hull damage
+    M = 0.75 * robot["CurrentArmor"] / robot["MaxArmor"]                    # Calculate the mitigation rate
+    absorbed_damage = min(robot["CurrentShield"] , damage)                  # Calculate the absorbed damage
+    remaining_damage = damage - absorbed_damage                             # Calculate the remaining damage
+    armor_damage = 0.5 * remaining_damage                                   # Calculate the armor damage
+    hull_damage = remaining_damage * (1 - M)                                # Calculate the hull damage
     
-    robot["CurrentShield"] -= absorbed_damage                   # Update the current shield of the robot
-    robot["CurrentArmor"] -= armor_damage                       # Update the current armor of the robot
-    robot["CurrentHealth"] -= hull_damage                       # Update the current health of the robot
+    robot["CurrentShield"] -= absorbed_damage                               # Update the current shield of the robot
+    robot["CurrentArmor"] = max(robot["CurrentArmor"] - armor_damage , 0)   # Update the current armor of the robot
+    robot["CurrentHealth"] = max(robot["CurrentHealth"] - hull_damage, 0)   # Update the current health of the robot
     
 def fire_weapon(attacker, target_x, target_y, weapon_index, battlefield):
     pass
