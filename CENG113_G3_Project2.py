@@ -27,32 +27,7 @@ def create_robot(name, team, controller, x, y, weapons):
         "Speed": 2,
         "CurrentX": x,
         "CurrentY": y,
-        "Weapons": [
-            {
-                "Name": "Heavy_rotary_canon",
-                "Damage": 100,
-                "Range": 12,
-                "HitProbability": 0.85
-            },
-            {
-                "Name": "Plasma_Cannon",
-                "Damage": 250,
-                "Range": 17,
-                "HitProbability": 0.65
-            },
-            {
-                "Name": "Thermal_Projector",
-                "Damage": 300,
-                "Range": 6,
-                "HitProbability": 0.70
-            },
-            {
-                "Name": "Long_Range_Laser",
-                "Damage": 200,
-                "Range": 24,
-                "HitProbability": 0.55
-            }
-        ]
+        "Weapons": [weapons]
     }
     return robot
 
