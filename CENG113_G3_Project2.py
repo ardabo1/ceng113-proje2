@@ -89,13 +89,73 @@ def print_battlefield(battlefield):
     pass
 def player_turn(robot, battlefield):
     pass
+
 def ai_turn(robot, battlefield):
-    pass
+
+    enemies = []
+
+    for other in get_active_robots(battlefield): #if the robot is not in the team it appends it to the enemy list
+        if other["Team"] != robot["Team"]:
+            enemies.append(other)
+
+    usable = [] #we will ad the usable weapons which the ranges are enough
+
+    for i in range(len(robot["Weapons"])):
+        weapon = robot["Weapons"][i]
+
+        for enemy in enemies:
+            distance = calculate_distance(robot["CurrentX"], robot["CurrentY"], enemy["CurrentX"], enemy["CurrentY"])
+            
+            if distance <= weapon["Range"] and i not in usable:
+                usable.append(i)
+
+    if len(usable) > 0: #we will choose appropriate weapons and shoot with it
+        weapon_index = random.choice(usable)
+        weapon = robot["Weapons"][weapon_index]
+
+        targets = []
+
+        for enemy in enemies:
+            distance = calculate_distance(robot["CurrentX"], robot["CurrentY"], enemy["CurrentX"], enemy["CurrentY"])
+            if distance <= weapon["Range"]:
+                targets.append(enemy)
+
+        target = random.choice(targets)
+        fire_weapon(robot, target["CurrentX"], target["CurrentY"], weapon_index, battlefield)
+        return
+    
+    if len(enemies) == 0:
+        return
+    
+    nearest = enemies[0]
+    nearest_distance = calculate_distance(robot["CurrentX"], robot["CurrentY"], nearest["CurrentX"], nearest["CurrentY"])
+    
+    for enemy in enemies:
+        distance = calculate_distance(robot["CurrentX"], robot["CurrentY"], enemy["CurrentX"], enemy["CurrentY"])
+        if distance < nearest_distance:
+            nearest = enemy
+            nearest_distance = distance
+
+    step_x = 0
+    if nearest["CurrentX"] > robot["CurrentX"]:
+        step_x = 1
+    elif nearest["CurrentX"] < robot["CurrentX"]:
+        step_x = -1
+
+    step_y = 0
+    if nearest["CurrentY"] > robot["CurrentY"]:
+        step_y = 1
+    elif nearest["CurrentY"] < robot["CurrentY"]:
+        step_y = -1
+
+    new_x = robot["CurrentX"] + step_x
+    new_y = robot["CurrentY"] + step_y
+
+    if 0 <= new_x < battlefield["Width"] and 0 <= new_y < battlefield["Height"]: #we shouldnt go out of our battlefield
+        move_robot(robot, new_x, new_y, battlefield)
+
+
 def check_game_status(battlefield, player_robot):
     pass
 def run_simulation():
     pass
-
-
-
-
