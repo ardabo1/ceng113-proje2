@@ -80,7 +80,11 @@ def is_eliminated(robot, battlefield):
         return False
     
 def get_active_robots(battlefield):
-    pass
+    active_robots = []
+    for robot in battlefield["Robots"]: 
+        if not is_eliminated(robot, battlefield):
+            active_robots.append(robot)     
+    return active_robots
 def print_battlefield(battlefield):
     pass
 def player_turn(robot, battlefield):
