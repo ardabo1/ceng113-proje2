@@ -68,8 +68,10 @@ def take_damage(robot, damage):
     robot["CurrentHealth"] = max(robot["CurrentHealth"] - hull_damage, 0)   # Update the current health of the robot
     
 def fire_weapon(attacker, target_x, target_y, weapon_index, battlefield):
-    pass
-
+    
+    if weapon_index < 0 or weapon_index > 1:
+        return "INVALID"
+     
 def is_eliminated(robot, battlefield):
     
     if robot["CurrentHealth"] <= 0:                                         # Is the robot intact
