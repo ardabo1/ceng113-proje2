@@ -76,14 +76,22 @@ def fire_weapon(attacker, target_x, target_y, weapon_index, battlefield):
     elif target_y <0 or target_y > battlefield["Height"]:                   # Attempt is invalid if targeted tile is out of the battlefield in Y direction
         return "INVALID"
     
+    weapon = attacker["Weapons"][weapon_index]
     distance = calculate_distance(attacker["CurrenX"], attacker["CurrentY"], target_x, target_y)
     
-    if distance > attacker["Weapons"][weapon_index]["Range"]:               # Attempt is invalid if targeted tile is out of range of weapon
+    if distance > weapon["Range"]:                                          # Attempt is invalid if targeted tile is out of range of weapon
         return "INVALID"
-    
+
     hit_decider = random.random()
-    if hit_decider > attacker["Weapons"][weapon_index]["HitProbability"]:
+    
+    if hit_decider > attacker["Weapons"][weapon_index]["HitProbability"]:   # Shot is missed if the decider is out HitProbability range
         return "MISS"
+    else:
+        for robot in get_active_robots(battlefield):                        # Shot is hit if the targeted tile contains an active robot
+            if robot["CurrentX"] == target_x and robot["CurrentY"] == target_y:
+                take_damage(robot,weapon["Damage"])
+                return "HIT"
+    return "EMPTY"                                                          
 
 def is_eliminated(robot, battlefield):
     
