@@ -80,6 +80,11 @@ def fire_weapon(attacker, target_x, target_y, weapon_index, battlefield):
     
     if distance > attacker["Weapons"][weapon_index]["Range"]:               # Attempt is invalid if targeted tile is out of range of weapon
         return "INVALID"
+    
+    hit_decider = random.random()
+    if hit_decider > attacker["Weapons"][weapon_index]["HitProbability"]:
+        return "MISS"
+
 def is_eliminated(robot, battlefield):
     
     if robot["CurrentHealth"] <= 0:                                         # Is the robot intact
