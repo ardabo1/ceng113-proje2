@@ -46,7 +46,7 @@ def  move_robot(robot, new_x, new_y, battlefield):
         return False
     elif distance <= robot["Speed"]:
         #eğer o koordinatta canlı bir robotla doluysa da false döndüreceğiz
-        for other_robot in battlefield["Robots"]:
+        for other_robot in get_active_robots(battlefield):
             if other_robot != robot and other_robot["CurrentX"] == new_x and other_robot["CurrentY"] == new_y:
                 return False
         robot["CurrentX"] = new_x
