@@ -68,7 +68,30 @@ def take_damage(robot, damage):
     robot["CurrentHealth"] = max(robot["CurrentHealth"] - hull_damage, 0)   # Update the current health of the robot
     
 def fire_weapon(attacker, target_x, target_y, weapon_index, battlefield):
-    pass
+    
+    if weapon_index < 0 or weapon_index > 1:                                # Attempt is invalid if weapon doesn't exist
+        return "INVALID"
+    elif target_x < 0 or target_x >= battlefield["Width"]:                  # Attempt is invalid if targeted tile is out of the battlefield in X direction
+        return "INVALID"
+    elif target_y <0 or target_y >= battlefield["Height"]:                  # Attempt is invalid if targeted tile is out of the battlefield in Y direction
+        return "INVALID"
+    
+    weapon = attacker["Weapons"][weapon_index]
+    distance = calculate_distance(attacker["CurrentX"], attacker["CurrentY"], target_x, target_y)
+    
+    if distance > weapon["Range"]:                                          # Attempt is invalid if targeted tile is out of range of weapon
+        return "INVALID"
+
+    hit_decider = random.random()
+    
+    if hit_decider >= weapon["HitProbability"]:                             # Shot is missed if the decider is out HitProbability range
+        return "MISS"
+    else:
+        for robot in get_active_robots(battlefield):                        # Shot is hit if the targeted tile contains an active robot
+            if robot["CurrentX"] == target_x and robot["CurrentY"] == target_y:
+                take_damage(robot,weapon["Damage"])
+                return "HIT"
+    return "EMPTY"                                                          
 
 def is_eliminated(robot, battlefield):
     
