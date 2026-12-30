@@ -54,6 +54,7 @@ def  move_robot(robot, new_x, new_y, battlefield):
         return True
     else:
         return False
+
 def take_damage(robot, damage):
     
     M = 0.75 * robot["CurrentArmor"] / robot["MaxArmor"]                    # Calculate the mitigation rate
@@ -68,6 +69,7 @@ def take_damage(robot, damage):
     
 def fire_weapon(attacker, target_x, target_y, weapon_index, battlefield):
     pass
+
 def is_eliminated(robot, battlefield):
     
     if robot["CurrentHealth"] <= 0:                                         # Is the robot intact
@@ -85,8 +87,10 @@ def get_active_robots(battlefield):
         if not is_eliminated(robot, battlefield):
             active_robots.append(robot)     
     return active_robots
+
 def print_battlefield(battlefield):
     pass
+
 def player_turn(robot, battlefield):
     pass
 
