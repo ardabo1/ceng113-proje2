@@ -69,13 +69,17 @@ def take_damage(robot, damage):
     
 def fire_weapon(attacker, target_x, target_y, weapon_index, battlefield):
     
-    if weapon_index < 0 or weapon_index > 1:                                #Attempt is invalid if weapon doesn't exist
+    if weapon_index < 0 or weapon_index > 1:                                # Attempt is invalid if weapon doesn't exist
         return "INVALID"
-    elif target_x < 0 or target_x > battlefield["Width"]:                   #Attempt is invalid if targeted tile is out of range in X direction
+    elif target_x < 0 or target_x > battlefield["Width"]:                   # Attempt is invalid if targeted tile is out of the battlefield in X direction
         return "INVALID"
-    elif target_y <0 or target_y > battlefield["Height"]:                   #Attempt is invalid if targeted tile is out of range in Y direction
+    elif target_y <0 or target_y > battlefield["Height"]:                   # Attempt is invalid if targeted tile is out of the battlefield in Y direction
         return "INVALID"
     
+    distance = calculate_distance(attacker["CurrenX"], attacker["CurrentY"], target_x, target_y)
+    
+    if distance > attacker["Weapons"][weapon_index]["Range"]:               # Attempt is invalid if targeted tile is out of range of weapon
+        return "INVALID"
 def is_eliminated(robot, battlefield):
     
     if robot["CurrentHealth"] <= 0:                                         # Is the robot intact
