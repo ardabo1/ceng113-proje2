@@ -156,6 +156,22 @@ def ai_turn(robot, battlefield):
 
 
 def check_game_status(battlefield, player_robot):
-    pass
+    teams = []
+    if is_eliminated(player_robot, battlefield): #checks if we are eliminated
+        return "PLAYER_DEFEAT"
+    for robot in get_active_robots(battlefield): #checks every robot that survived
+        if robot["Team"] not in teams:
+            teams.append(robot["Team"])
+    if len(teams) == 1: #if only 1 team survived (won)
+        if teams[0] == player_robot["Team"]: 
+            return "PLAYER_VICTORY"
+        else:
+            return "PLAYER_DEFEAT"
+    if len(teams) == 0: #means nobody survived it's a draw
+        return "DRAW"
+    if battlefield["CurrentRound"] > 30: #to not make the game infinite we return draw
+        return "DRAW"
+    return None
+    
 def run_simulation():
     pass
