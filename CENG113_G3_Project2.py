@@ -112,7 +112,21 @@ def get_active_robots(battlefield):
     return active_robots
 
 def print_battlefield(battlefield):
-    pass
+    print(f"\n --- Round {battlefield['CurrentRound']} ---")
+    active_robots = get_active_robots(battlefield)
+    for y in range(battlefield["Height"],-1,-1):
+        row=""
+        for x in range(battlefield["Width"]):
+            cell="[]"
+            for robot in active_robots:
+                if robot["CurrentX"] == x and robot["CurrentY"] == y:
+                    if robot["Controller"]=="Player":
+                        cell="[P]"
+                    else:
+                        cell="[A]"
+                    break
+            row+=cell
+        print(row)        
 
 def player_turn(robot, battlefield):
     pass
