@@ -39,9 +39,7 @@ def calculate_distance(x1, y1, x2, y2):                   # Calculates the dista
 
 def  move_robot(robot, new_x, new_y, battlefield):       # Changes the position of the robot to the new coordinates (new_x, new_y) if the move is valid, otherwise returns False.
     distance = calculate_distance(robot["CurrentX"], robot["CurrentY"], new_x, new_y)
-    if distance==0:                                      # Checks if the robot is trying to move to its current position, if so returns False.
-        return False
-    elif distance <= robot["Speed"]:                     # Checks if the distance to the new position is within the robot's speed.
+    if distance <= robot["Speed"]:                     # Checks if the distance to the new position is within the robot's speed.
         for other_robot in get_active_robots(battlefield): # Checks if there is another robot at the new position, if so returns False.
             if other_robot != robot and other_robot["CurrentX"] == new_x and other_robot["CurrentY"] == new_y:
                 return False
@@ -135,7 +133,7 @@ def player_turn(robot, battlefield):     # Handles the player's turn, allowing t
         print("\nAction select:")       # Displays the available actions for the player to choose from during their turn.
         print("1 - Move")
         print("2 - Fire")
-        print("3 - Pass Turn")
+        print("3 - Skip")
         choice = input("Your choice (1/2/3): ")
         if choice=="1":                 # Handles the player's choice to move their robot. Prompts for new coordinates and attempts to move the robot to the specified location.
             try:
@@ -148,7 +146,7 @@ def player_turn(robot, battlefield):     # Handles the player's turn, allowing t
                     print(f"{robot['Name']} ({new_x}, {new_y}) moved to this location.")
                     break
             else:
-                print("Invalid move. Please try again.")
+                print(f"Invalid move: the tile is farther than {robot['Speed']} units or occupied by another robot. Please try again.")
 
         elif choice=="2":               # Handles the player's choice to fire a weapon. Displays the available weapons and prompts for weapon selection and target coordinates.
             print("\n Your Weapons:")
@@ -165,7 +163,7 @@ def player_turn(robot, battlefield):     # Handles the player's turn, allowing t
 
             situation=fire_weapon(robot,target_x,target_y,weapon_index,battlefield)
             if situation=="INVALID":
-                print("Invalid action. Please try again.")
+                print("Invalid shot: the weapon index must be 0 or 1, and the target must be inside the battlefield and within weapon range. Please try again.")
             elif situation=="MISS":
                 print(f"{robot['Name']} fired at ({target_x}, {target_y}) and missed.")
                 break
